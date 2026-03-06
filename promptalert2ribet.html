@@ -1,0 +1,63 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi School</title>
+</head>
+<body>
+    <script>
+    let array = []
+    let jumlah = Number (prompt("Masukkan jumlah murid yang diinput: "))
+    for (let a = 0; a < jumlah; a++) {
+        let nama = prompt("Masukkan nama")
+        let kelas = prompt("Masukkan kelas")
+        let nilai = Number(prompt("Masukkan nilai"))
+
+        let siswa = {
+            nama : nama,
+            kelas : kelas,
+            nilai : nilai,
+
+            get info() {
+                return `Nama: ${this.nama}, Kelas: ${this.kelas}`
+            },
+            get status() {
+                return `kelulusan : ${this.nilai > 75 ? "Lulus" : "Tidak Lulus"}`
+            },
+            //function grade kelulusan untuk nentuin nilai abcd//
+            get grade() {
+                if (this.nilai >= 90) {
+                    return "A"
+                } else if (this.nilai >= 80) {
+                    return  "B"
+                } else if (this.nilai >= 75) {
+                    return "C"
+                } else if (this.nilai >= 60) {
+                    return "D"
+                } else {
+                    return "E"
+                }
+            }
+            
+        }
+        array.push (siswa)   
+       
+    }
+    //foreach panggil function dan pakekan alert buat nampilin hasilnya//
+    let hasil = "";
+    array.forEach(siswa => {
+        hasil+=
+            `informasi siswa ${siswa.info}\n` +
+            `Nilai: ${siswa.nilai}\n` +
+           `status  ${siswa.status}\n` +
+            `grade nilai siswa: ${siswa.grade}\n`+
+            `=======================\n`
+            "----------------------"
+    });
+        alert(hasil)
+        </script>
+    </body>
+</html>
